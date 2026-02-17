@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KISS MOKO LOVE PLEASE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:url("1.jpg") center/cover no-repeat;
+}
+
+.container{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    background:rgba(240,240,240,0.2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    text-shadow:2px 2px 5px #000;
+}
+
+button{
+    padding:10px 20px;
+    font-size:2rem;
+    border:none;
+    border-radius:5px;
+    background:#680707;
+    color:white;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    position:relative;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.popup{
+    position:fixed;
+    top:20%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background:#ff4081;
+    color:white;
+    padding:30px 50px;
+    font-size:24px;
+    font-weight:bold;
+    border-radius:15px;
+    opacity:1;
+    transition:opacity 0.5s ease, transform 0.5s ease;
+    z-index:1000;
+    text-align:center;
+}
+
+.popup.hide{
+    opacity:0;
+    transform:translate(-50%, -50%) scale(0.8);
+}
+
+.popup img{
+    display:block;
+    margin:15px auto 0;
+    max-width:200px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>KISS MOKO LOVE ❤️</h1>
+    <button id="kiss">KISS</button>
+    <button id="ayaw">AYAW</button>
+</div>
+
+<script>
+const kiss = document.getElementById("kiss");
+const ayaw = document.getElementById("ayaw");
+const container = document.querySelector(".container");
+
+let clickCount = 0;
+let kissSize = 2;
+let ayawSize = 2;
+
+const ayawMessages = [
+    "Sige na please 🥺💖",
+    "Ayaw talaga 😅",
+    "Loveeeee ❤️",
+    "Kiss lang isa 😘",
+    "Damot 😤",
+    "Huhuhu 😢",
+    "Pleeease 😳",
+    "Mahal kita 💞",
+    "One kiss only 😏💋"
+];
+
+// FUNCTION TO SHOW POPUP
+function showPopup(message, imgSrc=null, duration=2000){
+    const popup = document.createElement("div");
+    popup.className = "popup";
+    popup.innerHTML = `<div>${message}</div>`;
+    if(imgSrc) popup.innerHTML += `<img src="${imgSrc}">`;
+    document.body.appendChild(popup);
+    setTimeout(()=>popup.classList.add("hide"), duration);
+    popup.addEventListener("transitionend",()=>popup.remove());
+}
+
+// KISS CLICK
+kiss.addEventListener("click", () => {
+    showPopup("Thank You Po!! ❤️", "bg12.jpg", 2000);
+});
+
+// AYAW CLICK
+ayaw.addEventListener("click", () => {
+    clickCount++;
+
+    // Grow / shrink KISS button
+    kissSize += 0.9;
+    kiss.style.fontSize = kissSize + "rem";
+
+    if(ayawSize > 1){
+        ayawSize -= 0.1;
+        ayaw.style.fontSize = ayawSize + "rem";
+    }
+
+    // SPECIAL POPUPS
+    if(clickCount === 5){
+        showPopup("Ayaw mo ah!! 😆", "kiss.jpg", 2500);
+    } else if(clickCount === 10){
+        showPopup("GANDA NAMAN KISS LANG OH!! 😆", "sayang.jpg", 2500);
+    } else if(clickCount < 10){
+        showPopup(ayawMessages[Math.floor(Math.random()*ayawMessages.length)], null, 1500);
+    }
+
+    // MOVE AYAW RANDOMLY
+    ayaw.style.position = "absolute";
+    const maxX = container.clientWidth - ayaw.offsetWidth;
+    const maxY = container.clientHeight - ayaw.offsetHeight;
+    ayaw.style.left = Math.random() * maxX + "px";
+    ayaw.style.top = Math.random() * maxY + "px";
+
+    // AFTER 10 CLICKS — CHANGE TEXT ON HOVER
+    if(clickCount >= 10){
+        // Hover temporarily changes text
+        ayaw.addEventListener("mouseenter", () => {
+            ayaw.textContent = "KISS MOKO HAHAHA";
+        });
+        ayaw.addEventListener("mouseleave", () => {
+            ayaw.textContent = "AYAW";
+        });
+
+        // Clicking acts like KISS button
+        ayaw.addEventListener("click", () => {
+            showPopup("Thank You Po!! ❤️", "bg12.jpg", 2000);
+        }, { once: true });
+    }
+});
+</script>
+
+</body>
+</html>
